@@ -1,0 +1,34 @@
+databases:
+  - name: smart-library-db
+    plan: free
+    databaseName: smart_library_db
+    user: smart_library_user
+
+services:
+  - type: web
+    name: smart-library-backend
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: bash start.sh
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: smart-library-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "1440"
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        value: https://book-recommendation-system-three-phi.vercel.app,http://localhost:5175
+      - key: ALLOWED_EMAIL_DOMAINS
+        value: university.edu,college.edu,edu,edu.in,ac.in
