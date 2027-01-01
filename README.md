@@ -1,4 +1,11 @@
+
 # Smart Book Search and Recommendation System
+
+> **Discover Smarter. Read Better. Learn More.**
+
+**Live Website:** https://smart-book-search-recommendation-system.onrender.com
+
+An AI-powered university digital library discovery platform built with **React**, **Tailwind CSS**, **FastAPI**, **PostgreSQL**, **WebSockets**, and **Google Gemini LLM**.
 
 > **Discover Smarter. Read Better. Learn More.**
 
